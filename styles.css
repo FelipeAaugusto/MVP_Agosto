@@ -1,0 +1,239 @@
+:root {
+  --ink: #171614; 
+  --paper: #eee8dc; 
+  --accent: #bd795c; 
+  --line: rgba(238, 232, 220, .22);
+  --display: "Pirata One", serif; 
+  --mono: "Intel One Mono", monospace; 
+  --sans: "DM Sans", sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--ink); color: var(--paper); font-family: var(--sans); overflow-x: hidden; }
+a { color: inherit; text-decoration: none; }
+img { display: block; width: 100%; }
+
+/* HEADER E NAVEGAÇÃO */
+.site-header { 
+  position: fixed; /* Mudou de absolute para fixed */
+  top: 0; 
+  width: 100%; 
+  display: flex; 
+  justify-content: space-between; 
+  padding: 27px 5vw; 
+  z-index: 100; /* Aumentei o z-index para ficar acima de tudo */
+  border-bottom: 1px solid rgba(255,255,255,.1); 
+  background: transparent; /* Começa transparente em cima do Hero */
+  transition: background 0.4s ease, padding 0.4s ease, backdrop-filter 0.4s ease;
+}
+
+/* Classe que o JavaScript vai adicionar quando rolar a página */
+.site-header.scrolled {
+  background: rgba(23, 22, 20, 0.85); /* Cor do site com transparência */
+  backdrop-filter: blur(10px); /* Efeito de vidro embaçado */
+  -webkit-backdrop-filter: blur(10px);
+  padding: 15px 5vw; /* Fica mais fininho */
+  border-bottom: 1px solid rgba(255,255,255,.05);
+}
+
+.wordmark { font-family: var(--mono); font-weight: 700; letter-spacing: .1em; font-size: 20px; }
+.main-nav { display: flex; gap: 30px; font-family: var(--mono); font-size: 12px; text-transform: uppercase; align-items: center; }
+.main-nav a:hover { color: var(--accent); transition: 0.3s; }
+.nav-reserve { border: 1px solid rgba(255,255,255,.4); padding: 10px 15px; }
+.nav-reserve:hover { background: var(--paper); color: var(--ink); }
+.menu-toggle { display: none; }
+
+/* HERO */
+.hero { min-height: 100vh; position: relative; display: flex; align-items: center; }
+.hero-image { position: absolute; inset: 0; background: url("assets/images/bar-interior.jpg") center/cover; }
+.hero-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,0.9), transparent); }
+.hero-content { position: relative; width: 80vw; max-width: 600px; margin-left: 10vw; }
+h1, h2, h3 { font-family: var(--display); font-weight: 400; }
+.hero h1 { font-size: clamp(60px, 8vw, 120px); line-height: 0.9; }
+h1 em, h2 em { color: var(--accent); }
+.hero-copy { margin: 20px 0; color: #ccc; line-height: 1.6; font-size: 16px; }
+.eyebrow { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 15px; display: flex; align-items: center; gap: 10px; }
+.eyebrow-line { width: 30px; height: 1px; background: var(--accent); }
+
+/* SEÇÕES GERAIS */
+.section-pad { padding: 100px 10vw; }
+.section-kicker { display: flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 12px; color: var(--accent); text-transform: uppercase; margin-bottom: 30px; }
+.kicker-rule { width: 40px; height: 1px; background: var(--accent); }
+.intro-grid, .section-heading-row, .experience-intro, .visit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-bottom: 50px; align-items: end; }
+h2 { font-size: clamp(40px, 5vw, 70px); line-height: 1.1; }
+.lead, .visit-copy, .experience-intro p, .section-heading-row p { color: #aaa; line-height: 1.7; font-size: 16px; }
+.image-story { position: relative; height: 500px; overflow: hidden; }
+.image-story img { height: 110%; object-fit: cover; }
+.image-note { position: absolute; bottom: 0; right: 0; background: var(--ink); padding: 20px; font-size: 14px; }
+
+/* BOTÕES */
+.button { display: inline-block; padding: 15px 25px; font-family: var(--mono); text-transform: uppercase; font-size: 11px; cursor: pointer; border: none; transition: 0.3s; }
+.button-light { background: var(--paper); color: var(--ink); }
+.button-light:hover { background: var(--accent); color: white; }
+.button-outline { background: transparent; border: 1px solid var(--paper); color: var(--paper); }
+.button-outline:hover { background: var(--paper); color: var(--ink); }
+.underlined-link { background: transparent; border: none; border-bottom: 1px solid var(--paper); padding-bottom: 5px; font-family: var(--mono); text-transform: uppercase; font-size: 11px; cursor: pointer; color: var(--paper); margin-top: 20px; transition: 0.3s; }
+.underlined-link:hover { color: var(--accent); border-color: var(--accent); }
+
+/* CARDÁPIO */
+.menu-section { background: #1c1b19; padding-bottom: 80px; }
+.menu-tabs { display: flex; gap: 25px; border-bottom: 1px solid #333; margin-bottom: 20px; flex-wrap: wrap; }
+.menu-tab { background: transparent; border: none; color: #888; padding: 10px 0; cursor: pointer; text-transform: uppercase; font-family: var(--mono); font-size: 12px; transition: 0.3s; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.menu-tab:hover { color: var(--paper); }
+.menu-tab.is-active { color: var(--accent); border-bottom: 2px solid var(--accent); }
+.category-description { color: #aaa; margin-bottom: 30px; font-size: 14px; max-width: 600px; line-height: 1.6; }
+.menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; padding: 20px 0; }
+.menu-card { display: flex; flex-direction: column; background: #1c1b19; border: 1px solid #2a2927; border-radius: 4px; overflow: hidden; transition: transform 0.3s ease, border-color 0.3s ease; }
+.menu-card:hover { transform: translateY(-5px); border-color: var(--accent); }
+.menu-card-img-wrapper { width: 100%; aspect-ratio: 4 / 3; overflow: hidden; background: #111; }
+.menu-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+.menu-card:hover img { transform: scale(1.08); }
+.menu-card h3 { margin: 20px 20px 10px; font-size: 24px; color: var(--paper); }
+.menu-card p { margin: 0 20px 25px; color: #a39d94; font-size: 14px; line-height: 1.6; }
+
+/* CITAÇÃO (STATEMENT) */
+.statement { height: 60vh; position: relative; display: flex; align-items: center; justify-content: center; text-align: center; overflow: hidden; }
+.statement img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.statement-overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.7); }
+.statement-content { position: relative; z-index: 2; padding: 0 20px; }
+blockquote { font-size: clamp(30px, 4vw, 50px); font-family: var(--sans); font-weight: 500; margin: 20px 0; line-height: 1.3; }
+.statement-signature { font-family: var(--mono); letter-spacing: 0.2em; color: var(--accent); }
+
+/* DETALHES E RODAPÉ */
+.experience-card { border-top: 1px solid #333; padding-top: 20px; }
+.experience-number { font-family: var(--mono); font-size: 10px; color: var(--accent); }
+.detail-block { border-top: 1px solid #333; padding-top: 15px; margin-bottom: 20px; }
+.detail-label { font-family: var(--mono); font-size: 10px; color: var(--accent); text-transform: uppercase; }
+.site-footer { display: flex; justify-content: space-between; align-items: center; padding: 30px 10vw; border-top: 1px solid #333; font-size: 12px; color: #888; }
+.back-top { text-decoration: underline; }
+
+/* MODAIS */
+dialog { margin: auto; padding: 40px; background: var(--ink); color: var(--paper); border: 1px solid #333; width: 90vw; max-width: 800px; max-height: 90vh; overflow-y: auto; }
+dialog::backdrop { background: rgba(0,0,0,0.8); backdrop-filter: blur(5px); }
+.about-dialog-inner { position: relative; }
+.about-story { max-width: 600px; margin-bottom: 20px; color: #c5beb3; line-height: 1.8; font-size: 15px; }
+.about-gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin: 30px 0; max-width: 600px; }
+.about-gallery img { width: 100%; height: 150px; object-fit: cover; border-radius: 4px; }
+.about-close { position: absolute; top: 20px; right: 20px; background: none; border: none; color: white; font-size: 30px; cursor: pointer; z-index: 10; }
+
+/* FORMULÁRIO DE RESERVA */
+.reservation-fields 
+{ display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin: 20px 0; }
+.reservation-fields label { display: flex; flex-direction: column; gap: 5px; font-family: var(--mono); font-size: 10px; color: var(--accent); text-transform: uppercase; }
+.reservation-fields input, .reservation-fields select { width: 100%; padding: 12px; background: #222; color: white; border: 1px solid #444; font-family: var(--sans); }
+.reservation-error { color: #ff6b6b; font-size: 12px; margin-bottom: 10px; min-height: 15px; }
+
+/* NARRATIVA DA EXPERIÊNCIA (ESTILO NITAN) */
+.experience-intro {
+  margin-bottom: 80px; /* Mais respiro antes de começar a jornada */
+}
+
+.journey-list {
+  display: flex;
+  flex-direction: column;
+  gap: 120px; /* Espaço grande entre cada prato/etapa */
+}
+
+.journey-step {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+/* Inverte a ordem visual (Imagem na direita, texto na esquerda) */
+.journey-step.reverse {
+  direction: rtl;
+}
+.journey-step.reverse > * {
+  direction: ltr; /* Volta o texto para a direção normal */
+}
+
+.journey-image {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 4px;
+}
+
+.journey-image img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5; /* Foto em pé (retrato), bem editorial */
+  object-fit: cover;
+  transition: transform 1.5s ease;
+}
+
+.journey-step:hover .journey-image img {
+  transform: scale(1.03); /* Zoom bem sutil*/
+}
+
+.journey-content {
+  padding: 20px 0;
+}
+
+.journey-number {
+  display: block;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--accent);
+  letter-spacing: 0.1em;
+  margin-bottom: 20px;
+}
+
+.journey-content h3 {
+  font-size: clamp(32px, 4vw, 48px);
+  margin-bottom: 20px;
+  color: var(--paper);
+  line-height: 1.1;
+}
+
+.journey-content p {
+  font-size: 16px;
+  color: #b8b1a6;
+  line-height: 1.8;
+  max-width: 400px;
+}
+
+/* RESPONSIVIDADE (CELULARES) */
+@media (max-width: 768px) {
+  .menu-toggle { display: block; background: none; border: 1px solid white; color: white; padding: 5px 10px; cursor: pointer; }
+  .main-nav { display: none; flex-direction: column; position: absolute; top: 80px; left: 0; width: 100%; background: var(--ink); padding: 20px; border-bottom: 1px solid #333; }
+  .main-nav.is-open { display: flex; }
+  .intro-grid, .section-heading-row, .visit-grid, .menu-grid, .experience-grid, .reservation-fields, .about-gallery { grid-template-columns: 1fr; }
+  .hero-content { margin-left: 5vw; }
+  .hero h1 { font-size: 60px; }
+  .site-footer { flex-direction: column; gap: 15px; text-align: center; }
+    .journey-step, .journey-step.reverse { grid-template-columns: 1fr; direction: ltr; gap: 30px; }
+  .journey-step.reverse .journey-image { order: -1; } /* Garante que a imagem fica sempre em cima */
+}
+
+dialog { 
+  margin: auto; 
+  padding: 40px; 
+  background: var(--ink); 
+  color: var(--paper); 
+  border: 1px solid #333; 
+  width: 90vw; 
+  max-width: 800px; 
+  max-height: 90vh; 
+  overflow-y: auto; 
+  overscroll-behavior: contain; /* IMPEDE O SCROLL DE VAZAR PARA O FUNDO */
+}
+
+/* BOTÃO DE CTA DA EXPERIÊNCIA */
+.experience-cta {
+  margin-top: 100px; /* Joga o botão bem para baixo, dando respiro */
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* Centraliza tudo */
+  text-align: center;
+  gap: 30px; /* Espaço entre o texto e o botão */
+}
+
+.experience-cta p {
+  max-width: 500px; /* Deixa o texto "quadradinho" e centralizado */
+  color: #b8b1a6;
+  font-size: 16px;
+  line-height: 1.7;
+}
