@@ -1,4 +1,7 @@
 // 1. DADOS DO CARDÁPIO
+// O cardápio é definido como um objeto JavaScript, onde cada categoria (entradas, principais, sobremesas, drinks) contém uma lista de itens. Cada item tem um nome, descrição e caminho para a imagem correspondente.
+// As imagens estão localizadas na pasta "assets/images" e são referenciadas no objeto menuItems.
+// A estrutura do objeto menuItems permite fácil manutenção e expansão do cardápio, bastando adicionar novos itens ou categorias conforme necessário.
 const menuItems = {
   entradas: [
     { name: "Croquete de cupim", desc: "Crosta dourada, recheio macio de cupim e molho da casa.", img: "assets/images/croquete-cupim.jpg" },
@@ -22,6 +25,8 @@ const menuItems = {
   ],
 };
 
+// Descrições das categorias do cardápio
+// Cada categoria tem uma descrição que será exibida quando o usuário clicar na aba correspondente.
 const categoryDescriptions = {
   entradas: "Cultura de boteco, ingredientes brasileiros e porções para dividir. A noite começa à mesa — e pede mais uma rodada.",
   principais: "Poucos pratos, feitos com ingredientes locais e técnicas que respeitam cada receita. Cozinha brasileira de raiz, com cuidado de casa.",
