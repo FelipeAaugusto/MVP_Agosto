@@ -35,6 +35,7 @@ const categoryDescriptions = {
 };
 
 // 2. LÓGICA DO MENU (TABS)
+// Seleciona os elementos do DOM que serão manipulados para exibir o cardápio e a descrição da categoria.
 const menuGrid = document.querySelector(".menu-grid");
 // procura no HTML a <div> com a classe .menu-grid e a guarda para trabalharmos com ela depois.
 const categoryIntro = document.querySelector("#category-description");
@@ -52,6 +53,7 @@ function renderMenu(category) {
     </article>
   `).join("");
 }
+
 // A função renderMenu recebe a categoria selecionada, atualiza a descrição e cria os cards do menu dinamicamente com base nos dados do objeto menuItems.
 document.querySelectorAll(".menu-tab").forEach(tab => {
   tab.addEventListener("click", () => {
@@ -177,3 +179,17 @@ form.addEventListener("submit", (e) => {
 });
 
 document.querySelector("#year").textContent = new Date().getFullYear();
+
+// CONTROLE DE LINKS INTERNOS (ÂNCORAS)
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+  link.addEventListener("click", (e) => {
+    const targetId = link.getAttribute("href");
+    
+    // Se for o botão de voltar ao topo, força ir para o pixel 0
+    if (targetId === "#topo") {
+      e.preventDefault(); 
+      lenis.scrollTo(0, { duration: 1.5 });
+    }
+    // Para os outros links, deixa o navegador e o Lenis fazerem o trabalho
+  });
+});
